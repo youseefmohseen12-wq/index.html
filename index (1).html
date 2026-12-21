@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Christmas Days 🎄</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--red:#a92735;--deep:#102c25;--green:#1d5945;--gold:#e8c879;--cream:#fff8e9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--cream);font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at 50% 0%,#285d49 0,#102c25 48%,#091d19 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:35px 35px;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:0 500px}}
+.lights{height:36px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 10px;position:relative;z-index:2}
+.lights span{width:10px;height:15px;border-radius:50%;background:#ffdf86;box-shadow:0 0 15px 5px #ffdf86;animation:blink 1.4s infinite alternate}
+.lights span:nth-child(3n){background:#ff7180;box-shadow:0 0 15px 5px #ff7180;animation-delay:.4s}
+.lights span:nth-child(3n+1){background:#83e5b3;box-shadow:0 0 15px 5px #83e5b3;animation-delay:.8s}
+@keyframes blink{to{opacity:.35;filter:brightness(.7)}}
+.wrap{width:min(920px,92%);margin:auto;position:relative;z-index:1}
+.hero{text-align:center;padding:35px 12px 30px}
+.kicker{color:var(--gold);letter-spacing:3px;font-size:.8rem}
+h1{font-family:'Amiri',serif;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.15;margin:8px 0;color:#fff4d8;text-shadow:0 4px 22px #0008}
+.hero p{font-size:1.03rem;color:#e8ddc4;margin:8px auto;max-width:620px}
+.santa{font-size:5.2rem;display:inline-block;filter:drop-shadow(0 10px 12px #0006);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+.ribbon{display:inline-block;background:var(--red);color:#fff3d8;padding:8px 22px;border-radius:30px;border:1px solid #e8a7a7;box-shadow:0 8px 20px #0003;margin-top:12px}
+.intro{text-align:center;color:#e8d9b8;font-size:.9rem;margin:10px 0 26px}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 auto 34px}
+.day{position:relative;border:1px solid #d6bd7a66;border-radius:23px;background:linear-gradient(145deg,#fff9e912,#fff9e906);box-shadow:0 15px 35px #0003;overflow:hidden;min-height:180px;transition:.25s}
+.day:hover{transform:translateY(-4px);border-color:var(--gold)}
+.day button{width:100%;height:100%;min-height:180px;background:transparent;border:0;color:inherit;text-align:center;padding:22px 15px;cursor:pointer;font:inherit}
+.day .emoji{font-size:2.7rem;display:block;margin-bottom:8px;filter:drop-shadow(0 5px 8px #0004)}
+.day h2{font-size:1.15rem;margin:3px 0;color:#ffe8ad}
+.day small{color:#d7c9a9}
+.seal{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:20px;background:#a92735;color:white;font-size:.78rem;border:1px solid #f1b6a8;box-shadow:0 3px 9px #0003}
+.day:after{content:"✦";position:absolute;top:10px;left:15px;color:#e8c87988;font-size:1.2rem;pointer-events:none}
+.modal{position:fixed;inset:0;background:#061510dd;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.show{display:flex}
+.paper{position:relative;width:min(560px,100%);max-height:85vh;overflow:auto;background:linear-gradient(150deg,#fff9e9,#f2e4c8);color:#26372e;border-radius:24px;padding:28px 25px 24px;box-shadow:0 25px 80px #0009;border:5px solid #b52e3b;outline:2px solid var(--gold);outline-offset:-10px}
+.paper:before{content:"🎄";position:absolute;top:15px;left:22px;font-size:1.5rem}
+.paper h2{font-family:'Amiri',serif;color:#9e2635;font-size:2rem;margin:5px 0 12px;padding-left:32px}
+.paper ul{padding-right:22px;line-height:2.05;margin:0}
+.paper li::marker{color:#a92735}
+.close{position:sticky;bottom:0;display:block;margin:20px auto 0;border:0;border-radius:30px;padding:10px 28px;background:#a92735;color:white;font:700 1rem 'Cairo';cursor:pointer}
+.love{margin:10px auto 55px;text-align:center;padding:35px 22px;border:1px solid #d9bd70;border-radius:28px;background:linear-gradient(140deg,#a927352b,#e8c87912);box-shadow:0 15px 45px #0003}
+.love .crown{font-size:3rem}
+.love h2{font-family:'Amiri',serif;color:#ffe4a0;font-size:clamp(2rem,6vw,3.2rem);margin:5px 0}
+.love p{font-size:1.05rem;line-height:2.1;margin:8px auto;max-width:700px}
+.love .big{font-size:1.25rem;color:#ffdf9a;font-weight:800}\n.love .love-big{font-family:'Amiri',serif;font-size:clamp(3.2rem,11vw,6.5rem);font-weight:700;line-height:1.35;color:#ffe4a0;text-shadow:0 5px 25px #ff829066;margin:24px auto 12px;}
+footer{text-align:center;padding:0 12px 28px;color:#b9cbbd;font-size:.8rem}
+.heart{color:#ff8290;display:inline-block;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.3)}}
+@media(max-width:620px){.days{grid-template-columns:1fr;gap:13px}.day button{min-height:155px}.hero{padding-top:22px}.santa{font-size:4.5rem}}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true">
+<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+<header class="hero wrap">
+  <div class="santa">🎅</div>
+  <div class="kicker">A LITTLE CHRISTMAS MAGIC</div>
+  <h1>Our Christmas Days</h1>
+  <p>خمسة أيام إلنا… مليانين حب وضحك ومفاجآت وذكريات حلوة ❤️</p>
+  <div class="ribbon">اضغطي على كل هدية لتكتشفي شو مخبّيلك 🎁</div>
+</header>
+<main class="wrap">
+  <p class="intro">كل نشاط مخبّى جوّا زينة كرسمس… يلا نفتح الهدايا وحدة وحدة!</p>
+  <section class="days">
+    <article class="day"><button onclick="openDay(0)"><span class="emoji">🎄</span><h2>اليوم الأول</h2><small>Our Little Christmas</small><br><span class="seal">افتحي الزينة ✨</span></button></article>
+    <article class="day"><button onclick="openDay(1)"><span class="emoji">🎁</span><h2>اليوم التاني</h2><small>Secret Christmas Missions</small><br><span class="seal">افتحي الهدية ✨</span></button></article>
+    <article class="day"><button onclick="openDay(2)"><span class="emoji">☕</span><h2>اليوم التالت</h2><small>Cozy Christmas Night</small><br><span class="seal">افتحي الكاسة ✨</span></button></article>
+    <article class="day"><button onclick="openDay(3)"><span class="emoji">🎶</span><h2>اليوم الرابع</h2><small>Christmas Playlist</small><br><span class="seal">افتحي الجرس ✨</span></button></article>
+    <article class="day" style="grid-column:1/-1"><button onclick="openDay(4)"><span class="emoji">👑🎂</span><h2>اليوم الخامس</h2><small>Mimi's Birthday</small><br><span class="seal">افتحي المفاجأة ✨</span></button></article>
+  </section>
+  <section class="love">
+    <div class="crown">👑</div>
+    <div class="kicker">A VERY SPECIAL MESSAGE</div>
+    <h2>لميمي الكتكوتة الأمورة السوبر هيرو 💗</h2>
+    <p class="big">يا ميمي يا أحلى وألطف وأجمل أميرة بالدني كلها!</p>
+    <p class="love-big">بحبككك<br>واشتقتلككك ❤️</p>
+    <p>إلك كل الحب يا ميمي الكتكوتى الأمورة السوبررر هيروووو 🎅🎄💋</p>
+    <div style="font-size:2rem;margin-top:12px">❤️ 💚 🎁 ✨ ❄️</div>
+  </section>
+</main>
+<footer>Made with lots and lots of love for Mimi <span class="heart">♥</span></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeDay()">
+ <div class="paper" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <h2 id="modalTitle"></h2><ul id="modalList"></ul>
+  <button class="close" onclick="closeDay()">سكرّي الهدية ❤️</button>
+ </div>
+</div>
+<script>
+const days=[
+ {title:"❤️ اليوم الأول – Our Little Christmas",items:[
+ "كل واحد فينا يختار صورة قديمة إلنا، ويحكي للتاني قصة هالصورة وشو بيتذكر منها.",
+ "كل واحد يكتب للتاني لحظة حلوة عاشها معه وبيتمنى لو ترجع وتتكرر، ومنبدّل الورق ومنقرأ شو كتبنا.",
+ "منرسم بعض 😂 كل واحد يرسم التاني متل ما بيشوفه، ومنفرجي بعض الرسومات ومنشرحها.",
+ "منعمل جلسة Secret Session.",
+ "وبالآخر مناخد صورة كتيررررر حلوة سوا. ❤️",
+ "ومنحتفظ بكل الصور والرسومات والأوراق بعلبة صغيرة ونسميها Our Little Christmas."
+ ]},
+ {title:"🎁 اليوم التاني – Secret Christmas Missions",items:[
+ "كل واحد فينا يحضّر 3 مهمات سرّية للتاني.",
+ "منكتب كل مهمة بورقة ومنحطها بظرف.",
+ "منسحب الأظرف بالدور، وكل واحد لازم ينفّذ المهمة اللي بتطلعله.",
+ "مننوّع المهمات بين الرومانسية والضحك والتحديات والإبداع.",
+ "وكمان منشوف شو بيطلع معنا نشاطات وأفكار عفوية خلال اليوم ومنعملها."
+ ]},
+ {title:"🍫 اليوم التالت – Cozy Christmas Night",items:[
+ "منحضّر هوت شوكليت ونشربه سوا.",
+ "منحضر فيلم Home Alone."
+ ]},
+ {title:"🎶 اليوم الرابع – Christmas Playlist",items:[
+ "منسمع أغاني الكرسمس سوا وننبسط بالموسيقى."
+ ]},
+ {title:"👑 اليوم الخامس – Mimi's Birthday",items:[
+ "عيد ميلاد ميمي الأميرة الكتكوتة! 🎂❤️"
+ ]}
+];
+function openDay(i){
+ document.getElementById('modalTitle').textContent=days[i].title;
+ const list=document.getElementById('modalList');list.innerHTML='';
+ days[i].items.forEach(item=>{const li=document.createElement('li');li.textContent=item;list.appendChild(li)});
+ document.getElementById('modal').classList.add('show');
+}
+function closeDay(){document.getElementById('modal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDay()});
+</script>
+</body>
+</html>
